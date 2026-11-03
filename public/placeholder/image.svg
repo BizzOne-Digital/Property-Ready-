@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a3363"/>
+      <stop offset="1" stop-color="#0f2247"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#f5f2eb" stroke-opacity=".08">
+    <path d="M133 0v600M266 0v600M400 0v600M533 0v600M666 0v600"/>
+  </g>
+  <circle cx="400" cy="290" r="54" fill="none" stroke="#d4af37" stroke-width="1.2"/>
+  <text x="400" y="302" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-style="italic" fill="#d4af37">PRS</text>
+  <text x="400" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="5" fill="#f5f2eb" fill-opacity=".55">PHOTOGRAPH COMING SOON</text>
+</svg>
