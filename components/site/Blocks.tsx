@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 import { AmbientIvory, AmbientNavy, SectionHeading } from "./Sections";
 import { GalleryViewer, type GalleryEntry } from "./Gallery";
 import { QuoteForm } from "./QuoteForm";
+import { Stars, TestimonialCard, TestimonialStack } from "./TestimonialStack";
 import type { PublicFaq, PublicGalleryItem, PublicTestimonial } from "@/lib/content";
 import { business, services, workCollages } from "@/lib/site";
 
@@ -82,39 +83,56 @@ export function ServiceAreas({ index = "06" }: { index?: string }) {
   );
 }
 
-export function Testimonials({ items, index = "07", heading = true }: { items: PublicTestimonial[]; index?: string; heading?: boolean }) {
+/** Full testimonials page: every approved review as a card. */
+export function Testimonials({ items }: { items: PublicTestimonial[] }) {
   if (!items.length) return null; // never fill this section with invented reviews
-  const [first, ...rest] = items;
   return (
-    <section className="relative isolate overflow-hidden py-20 md:py-36" aria-labelledby="reviews-title">
+    <section className="relative isolate overflow-hidden py-20 md:py-32" aria-label="Client testimonials">
       <AmbientIvory />
       <div className="shell relative">
-        {heading && <SectionHeading index={index} label="Client Words" title={<span id="reviews-title">In Their Own Words.</span>} />}
-        <figure className="reveal mt-16 max-w-4xl">
-          <span className="font-display text-8xl leading-none text-gold" aria-hidden="true">“</span>
-          <blockquote className="-mt-8 font-display text-[clamp(1.7rem,1.2rem+1.8vw,2.9rem)] leading-[1.18] text-navy">{first.text}</blockquote>
-          <figcaption className="mt-8 text-sm tracking-[0.16em] uppercase text-stone">
-            {first.displayName}
-            {first.location && <span className="text-gold-ink"> · {first.location}</span>}
-          </figcaption>
-        </figure>
-        {rest.length > 0 && (
-          <ul className="mt-20 grid gap-x-12 gap-y-14 border-t border-line pt-14 md:grid-cols-2 lg:grid-cols-3">
-            {rest.map((t) => (
-              <li key={t.id} className="reveal">
-                <figure>
-                  <blockquote className="leading-relaxed text-charcoal">“{t.text}”</blockquote>
-                  <figcaption className="mt-5 text-xs font-semibold tracking-[0.18em] uppercase text-navy">
-                    {t.displayName}
-                    {t.location && <span className="font-medium text-stone"> · {t.location}</span>}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        )}
+        <RatingSummary items={items} />
+        <ul className="mt-12 gap-6 sm:columns-2 lg:columns-3">
+          {items.map((t) => (
+            <li key={t.id} className="reveal mb-6 break-inside-avoid">
+              <TestimonialCard t={t} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
+  );
+}
+
+/** Homepage: a compact shuffling deck of the first few reviews, linking to the full page. */
+export function TestimonialsPreview({ items, index = "07", limit = 5 }: { items: PublicTestimonial[]; index?: string; limit?: number }) {
+  if (!items.length) return null;
+  return (
+    <section className="relative isolate overflow-hidden py-20 md:py-32" aria-labelledby="reviews-title">
+      <AmbientIvory />
+      <div className="shell relative grid items-center gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <SectionHeading index={index} label="Client Words" title={<span id="reviews-title">In Their Own Words.</span>} />
+          <div className="mt-8"><RatingSummary items={items} /></div>
+          <Link href="/testimonials" className="btn btn-ghost mt-10">
+            Read All Reviews <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <TestimonialStack items={items.slice(0, limit)} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RatingSummary({ items }: { items: PublicTestimonial[] }) {
+  const avg = items.reduce((sum, t) => sum + t.rating, 0) / items.length;
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <span className="font-display text-4xl leading-none text-navy">{avg.toFixed(1)}</span>
+      <Stars rating={Math.round(avg)} className="h-5 w-5" />
+      <span className="text-sm text-stone">Average from {items.length} client {items.length === 1 ? "review" : "reviews"}</span>
+    </div>
   );
 }
 

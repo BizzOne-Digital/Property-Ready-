@@ -19,7 +19,7 @@ export default async function TestimonialsPage() {
       <JsonLd data={breadcrumbLd([{ name: "Testimonials", path: "/testimonials" }])} />
       <PageHero crumbs={[{ href: "/testimonials", label: "Testimonials" }]} slot="testimonials.hero" eyebrow="Testimonials" title={<>In our clients&apos; <em className="text-gold">own words.</em></>} intro="We publish only genuine feedback, shared with the permission of the clients who wrote it." />
       {items.length ? (
-        <Testimonials items={items} heading={false} />
+        <Testimonials items={items} />
       ) : (
         <section className="relative isolate overflow-hidden py-20 md:py-36">
           <AmbientIvory />

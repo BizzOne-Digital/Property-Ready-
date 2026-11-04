@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
-import { Seal } from "@/components/site/Brand";
 import { CmsImage } from "@/components/site/CmsImage";
-import { FaqSection, GallerySection, HowItWorks, JsonLd, QuoteSection, ServiceAreas, Testimonials } from "@/components/site/Blocks";
+import { FaqSection, GallerySection, HowItWorks, JsonLd, QuoteSection, ServiceAreas, TestimonialsPreview } from "@/components/site/Blocks";
 import { AmbientIvory, CtaBanner, SectionHeading } from "@/components/site/Sections";
 import { ServiceIndex } from "@/components/site/ServiceIndex";
 import { getFaqs, getGallery, getServices, getSiteImages, getTestimonials } from "@/lib/content";
@@ -64,17 +63,6 @@ export default async function HomePage() {
               </span>
             </p>
           </div>
-
-          <figure className="relative mx-auto hidden w-full max-w-[19rem] lg:col-span-4 lg:col-start-9 lg:block xl:max-w-[21rem]">
-            <div className="relative aspect-[4/5] overflow-hidden border-[6px] border-ivory shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)] load-rise [animation-delay:450ms]">
-              <CmsImage src={images["home.heroDetail"]} alt={siteImageSlots["home.heroDetail"].alt} fill sizes="21rem" className="object-cover" />
-            </div>
-            <div className="pointer-events-none absolute -top-4 -right-4 -bottom-4 -left-4 border border-gold/50 load-fade [animation-delay:700ms]" aria-hidden="true" />
-            <figcaption className="mt-6 flex items-center gap-3 text-[0.65rem] font-semibold tracking-[0.24em] uppercase text-ivory/75">
-              <span className="h-px w-8 bg-gold" aria-hidden="true" /> Our team, at your service
-            </figcaption>
-            <Seal className="absolute -top-12 -right-12 h-28 w-28 text-ivory/80 load-fade [animation-delay:900ms]" />
-          </figure>
         </div>
 
         <div className="relative border-t border-line-light bg-navy-deep/60 backdrop-blur-md load-fade [animation-delay:700ms]">
@@ -166,7 +154,7 @@ export default async function HomePage() {
       <GallerySection items={gallery} index={next()} />
       <HowItWorks index={next()} />
       <div id="areas"><ServiceAreas index={next()} /></div>
-      {testimonials.length > 0 && <Testimonials items={testimonials} index={next()} />}
+      {testimonials.length > 0 && <TestimonialsPreview items={testimonials} index={next()} />}
       <QuoteSection index={next()} />
       <FaqSection items={faqs} index={next()} />
 

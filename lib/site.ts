@@ -66,6 +66,7 @@ export const photos = {
   stair: img("29"), // bedroom for the closing banner
   vanity: img("7"),
   fridge: img("10"),
+  powderRoom: img("19"), // bright powder-room sink and mirror
 } as const;
 
 /** Genuine before-and-after collages supplied by the business, shown until gallery entries are added in the admin. */
@@ -198,17 +199,18 @@ const slot = (group: string, label: string, fallback: string, alt: string): Slot
 
 export const siteImageSlots = {
   "home.hero": slot("Homepage", "Hero background", photos.hero, "Bright, freshly cleaned kitchen with a quartz island and stainless appliances"),
-  "home.heroDetail": slot("Homepage", "Hero team photo", photos.heroDetail, "Property Ready Seal Co. team member in a navy uniform"),
   "home.intro": slot("Homepage", "Company introduction", photos.kitchen, "Gleaming dark marble countertop and sink after cleaning"),
   "home.cta": slot("Homepage", "Closing banner", photos.stair, "Styled bedroom prepared and cleaned for guests"),
   "about.hero": slot("About", "Hero background", photos.exterior, "Clean double vanity with polished sinks"),
   "about.main": slot("About", "Main image", photos.livingWarm, "Bedroom with freshly made bed and decorative pillows"),
   "about.secondary": slot("About", "Inset image", photos.gloves, "Bathroom floor being mopped during a clean"),
+  // Key kept from its old homepage spot so any image already uploaded in the admin carries over.
+  "home.heroDetail": slot("About", "Team photo", photos.heroDetail, "Property Ready Seal Co. team member in a navy uniform"),
   "about.cta": slot("About", "Closing banner", photos.bathroomBright, "Clean corner soaking tub with tiled surround"),
   "services.hero": slot("Services", "Hero background", photos.kitchenWhite, "Clean kitchen with tiled floor and polished counters"),
   "pricing.hero": slot("Pricing", "Hero background", photos.bathroomBright, "Clean corner soaking tub with tiled surround"),
   "contact.hero": slot("Contact", "Hero background", photos.living, "Clean residential kitchen with stainless steel appliances"),
-  "booking.hero": slot("Booking", "Hero background", photos.bedroom, "Freshly made bed with crisp white linens"),
+  "booking.hero": slot("Booking", "Hero background", photos.powderRoom, "Bright, freshly cleaned powder room with a polished sink and mirror"),
   "faq.hero": slot("FAQ", "Hero background", photos.bathroomGlass, "Spotless glass shower enclosure"),
   "testimonials.hero": slot("Testimonials", "Hero background", photos.vanity, "Clean bathroom vanity and fixtures"),
   "testimonials.cta": slot("Testimonials", "Closing banner", photos.livingWarm, "Bedroom with freshly made bed and decorative pillows"),

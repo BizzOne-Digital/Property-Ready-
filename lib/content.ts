@@ -56,11 +56,19 @@ export const getFaqs = cache(() =>
   }),
 );
 
-export type PublicTestimonial = { id: string; displayName: string; location: string; text: string; serviceSlug: string };
+export type PublicTestimonial = { id: string; displayName: string; location: string; text: string; serviceSlug: string; service: string; rating: number };
 export const getTestimonials = cache(() =>
   safe<PublicTestimonial[]>([], async () => {
     const docs = await Testimonial.find({ approved: true }).sort({ order: 1, createdAt: -1 }).limit(30).lean();
-    return docs.map((d) => ({ id: String(d._id), displayName: d.displayName, location: d.location ?? "", text: d.text, serviceSlug: d.serviceSlug ?? "" }));
+    return docs.map((d) => ({
+      id: String(d._id),
+      displayName: d.displayName,
+      location: d.location ?? "",
+      text: d.text,
+      serviceSlug: d.serviceSlug ?? "",
+      service: baseServices.find((s) => s.slug === d.serviceSlug)?.title ?? "",
+      rating: d.rating ?? 5, // reviews saved before ratings existed count as 5 stars
+    }));
   }),
 );
 

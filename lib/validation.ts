@@ -109,6 +109,7 @@ const testimonialShape = {
   location: z.string().trim().max(80),
   serviceSlug: z.union([z.literal(""), serviceSlug]),
   text: text(1500, "Review text"),
+  rating: z.coerce.number().int().min(1, "Rating must be 1 to 5 stars").max(5, "Rating must be 1 to 5 stars"),
   approved: z.boolean(),
   order: z.number().int().min(0).max(9999),
 };
@@ -118,6 +119,7 @@ export const testimonialCreateSchema = z
     ...testimonialShape,
     location: testimonialShape.location.default(""),
     serviceSlug: testimonialShape.serviceSlug.default(""),
+    rating: testimonialShape.rating.default(5),
     approved: z.boolean().default(false),
     order: testimonialShape.order.default(0),
   })

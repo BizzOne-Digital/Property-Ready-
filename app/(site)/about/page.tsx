@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { Seal } from "@/components/site/Brand";
 import { CmsImage } from "@/components/site/CmsImage";
 import { HowItWorks, JsonLd, ServiceAreas } from "@/components/site/Blocks";
 import { AmbientIvory, CtaBanner, PageHero, SectionHeading } from "@/components/site/Sections";
@@ -70,17 +71,32 @@ export default async function AboutPage() {
       </section>
 
       <section className="bg-navy py-28 text-ivory md:py-36">
-        <div className="shell">
-          <SectionHeading index="02" label="How We Work" tone="light" title="Three principles behind every clean." />
-          <ol className="mt-16 grid border-t border-line-light md:grid-cols-3">
-            {principles.map((p, i) => (
-              <li key={p.title} className="reveal border-b border-line-light py-10 md:border-b-0 md:px-10 md:first:pl-0 md:[&:not(:first-child)]:border-l">
-                <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-display-sm">{p.title}</h3>
-                <p className="mt-4 leading-relaxed text-ivory/70">{p.body}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="shell grid gap-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeading index="02" label="How We Work" tone="light" title="Three principles behind every clean." />
+            <ol className="mt-16 border-t border-line-light">
+              {principles.map((p, i) => (
+                <li key={p.title} className="reveal grid gap-4 border-b border-line-light py-10 sm:grid-cols-[4rem_1fr]">
+                  <span className="font-display text-lg tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="text-display-sm">{p.title}</h3>
+                    <p className="mt-4 leading-relaxed text-ivory/70">{p.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <figure className="reveal relative mx-auto w-full max-w-[19rem] self-center lg:col-span-4 lg:col-start-9 xl:max-w-[21rem]">
+            <div className="relative aspect-[4/5] overflow-hidden border-[6px] border-ivory shadow-[0_40px_80px_-30px_rgb(0_0_0/0.7)]">
+              <CmsImage src={images["home.heroDetail"]} alt={siteImageSlots["home.heroDetail"].alt} fill sizes="(min-width:1280px) 21rem, 19rem" className="object-cover" />
+            </div>
+            <div className="pointer-events-none absolute -top-4 -right-4 -bottom-4 -left-4 border border-gold/50" aria-hidden="true" />
+            <figcaption className="mt-6 flex items-center gap-3 text-[0.65rem] font-semibold tracking-[0.24em] uppercase text-ivory/75">
+              <span className="h-px w-8 bg-gold" aria-hidden="true" /> Our team, at your service
+            </figcaption>
+            <Seal className="absolute -top-12 -right-12 h-28 w-28 text-ivory/80" />
+          </figure>
         </div>
       </section>
 

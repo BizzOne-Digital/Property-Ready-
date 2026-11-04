@@ -37,10 +37,11 @@ export function TestimonialManager({ initial, services }: { initial: Item[]; ser
     { name: "displayName", label: "Display name (as approved by the client)", type: "text", maxLength: 80, required: true, hint: "e.g. “Sarah M.” Only use names clients have agreed to show." },
     { name: "location", label: "Location (optional)", type: "text", maxLength: 80 },
     { name: "serviceSlug", label: "Service (optional)", type: "select", options: services },
+    { name: "rating", label: "Star rating", type: "select", required: true, options: [5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${"★".repeat(n)}${"☆".repeat(5 - n)}  (${n} of 5)` })) },
     { name: "text", label: "Review text", type: "textarea", maxLength: 1500, required: true, hint: "Paste the client's words exactly. Do not edit their meaning." },
   ];
   return (
-    <CollectionManager endpoint="/api/admin/testimonials" fields={fields} titleKey="displayName" subtitle={(it) => String(it.text ?? "").slice(0, 90)} toggleKey="approved" toggleLabels={["Approved", "Pending"]} initial={initial} newDefaults={{ displayName: "", location: "", serviceSlug: "", text: "" }} noun="Testimonial" />
+    <CollectionManager endpoint="/api/admin/testimonials" fields={fields} titleKey="displayName" subtitle={(it) => `${"★".repeat(Number(it.rating ?? 5))} · ${String(it.text ?? "").slice(0, 80)}`} toggleKey="approved" toggleLabels={["Approved", "Pending"]} initial={initial.map((it) => ({ ...it, rating: String(it.rating ?? 5) }))} newDefaults={{ displayName: "", location: "", serviceSlug: "", rating: "5", text: "" }} noun="Testimonial" />
   );
 }
 
