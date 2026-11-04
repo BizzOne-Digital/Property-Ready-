@@ -14,14 +14,24 @@ export function Stars({ rating, className = "h-4 w-4" }: { rating: number; class
   );
 }
 
-export function TestimonialCard({ t, clamp = false }: { t: PublicTestimonial; clamp?: boolean }) {
+// ponytail: length heuristic for "is it long enough to clamp"; measure overflow if it misfires.
+const LONG_REVIEW = 320;
+
+export function TestimonialCard({ t, clamp = false, expandable = false }: { t: PublicTestimonial; clamp?: boolean; expandable?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const long = expandable && t.text.length > LONG_REVIEW;
   return (
     <figure className="flex h-full flex-col rounded-2xl border border-line bg-white p-7 shadow-[0_24px_50px_-34px_rgb(9_22_49/0.45)] md:p-8">
       <div className="flex items-center justify-between gap-4">
         <Stars rating={t.rating} />
         <span className="font-display text-5xl leading-none text-gold/40" aria-hidden="true">“</span>
       </div>
-      <blockquote className={`mt-4 flex-1 leading-relaxed text-charcoal ${clamp ? "line-clamp-6" : ""}`}>{t.text}</blockquote>
+      <blockquote className={`mt-4 flex-1 leading-relaxed text-charcoal ${clamp ? "line-clamp-6" : long && !open ? "line-clamp-7" : ""}`}>{t.text}</blockquote>
+      {long && (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-3 self-start text-xs font-semibold tracking-[0.16em] uppercase text-gold-ink hover:text-navy">
+          {open ? "Show less" : "Read full review"}
+        </button>
+      )}
       <figcaption className="mt-6 flex items-center gap-4 border-t border-line pt-5">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy font-display text-lg text-gold" aria-hidden="true">
           {t.displayName.trim().charAt(0).toUpperCase()}

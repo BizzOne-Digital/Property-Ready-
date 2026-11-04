@@ -91,10 +91,10 @@ export function Testimonials({ items }: { items: PublicTestimonial[] }) {
       <AmbientIvory />
       <div className="shell relative">
         <RatingSummary items={items} />
-        <ul className="mt-12 gap-6 sm:columns-2 lg:columns-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {items.map((t) => (
-            <li key={t.id} className="reveal mb-6 break-inside-avoid">
-              <TestimonialCard t={t} />
+            <li key={t.id} className="reveal">
+              <TestimonialCard t={t} expandable />
             </li>
           ))}
         </ul>
