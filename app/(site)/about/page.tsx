@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { CmsImage } from "@/components/site/CmsImage";
 import { HowItWorks, JsonLd, ServiceAreas } from "@/components/site/Blocks";
 import { AmbientIvory, CtaBanner, PageHero, SectionHeading } from "@/components/site/Sections";
@@ -45,6 +45,15 @@ export default async function AboutPage() {
               <p>We specialize in move-in and move-out cleaning, Airbnb turnover cleaning, residential cleaning, deep cleaning, commercial and office cleaning, and carpet cleaning and shampooing.</p>
               <p>Our goal is to provide dependable, high-quality cleaning services with attention to detail and customer satisfaction.</p>
               <p>We take pride in helping homeowners, tenants, property managers and businesses maintain clean, fresh and welcoming spaces.</p>
+            </div>
+            <div className="reveal mt-12 flex gap-5 border-t border-line pt-8">
+              <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-gold-ink" aria-hidden="true" />
+              <div>
+                <p className="text-[0.7rem] font-semibold tracking-[0.22em] uppercase text-navy">Licensed &amp; Insured</p>
+                <p className="mt-3 text-[1.05rem] leading-[1.85] text-stone">
+                  Property Ready Seal Co. is proud to be Licensed and Insured, carrying $2 million in Commercial General Liability Insurance coverage. We prioritize professionalism, accountability, and peace of mind, giving our clients added confidence when choosing our services.
+                </p>
+              </div>
             </div>
           </div>
           <div className="relative lg:col-span-5 lg:col-start-8">

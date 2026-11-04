@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Seal } from "@/components/site/Brand";
 import { CmsImage } from "@/components/site/CmsImage";
 import { FaqSection, GallerySection, HowItWorks, JsonLd, QuoteSection, ServiceAreas, Testimonials } from "@/components/site/Blocks";
@@ -56,6 +56,13 @@ export default async function HomePage() {
               </Link>
               <Link href="/services" className="btn btn-ghost-light backdrop-blur-sm">Explore Our Services</Link>
             </div>
+            <p className="mt-10 flex max-w-lg items-start gap-3 border-t border-line-light pt-6 text-sm leading-relaxed text-ivory/85 load-fade [animation-delay:650ms]">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold tracking-[0.14em] uppercase text-ivory">Licensed &amp; Insured</strong>
+                <span className="block sm:inline"><span className="sr-only sm:not-sr-only"> · </span>$2 Million Commercial General Liability Insurance Coverage</span>
+              </span>
+            </p>
           </div>
 
           <figure className="relative mx-auto hidden w-full max-w-[19rem] lg:col-span-4 lg:col-start-9 lg:block xl:max-w-[21rem]">
