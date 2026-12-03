@@ -7,9 +7,10 @@ import { business } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Client Testimonials",
-  description: "Genuine feedback from Property Ready Seal Co. clients across Mississauga and the GTA.",
+  title: "Reviews | Property Ready Seal Co. Mississauga",
+  description: "Read genuine reviews from Property Ready Seal Co. clients across Mississauga and the GTA, from move-out cleans to regular home and office cleaning.",
   path: "/testimonials",
+  absolute: true,
 });
 
 export default async function TestimonialsPage() {
@@ -17,7 +18,7 @@ export default async function TestimonialsPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Testimonials", path: "/testimonials" }])} />
-      <PageHero crumbs={[{ href: "/testimonials", label: "Testimonials" }]} slot="testimonials.hero" eyebrow="Testimonials" title={<>In our clients&apos; <em className="text-gold">own words.</em></>} intro="We publish only genuine feedback, shared with the permission of the clients who wrote it." />
+      <PageHero crumbs={[{ href: "/testimonials", label: "Testimonials" }]} slot="testimonials.hero" heading="Client Reviews and Testimonials" title={<>In our clients&apos; <em className="text-gold">own words.</em></>} intro="We publish only genuine feedback, shared with the permission of the clients who wrote it." />
       {items.length ? (
         <Testimonials items={items} />
       ) : (

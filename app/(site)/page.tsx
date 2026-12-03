@@ -13,10 +13,11 @@ export const revalidate = 300;
 const categoryOrder = ["residential-cleaning", "commercial-office-cleaning", "move-in-move-out-cleaning", "airbnb-short-term-rental-cleaning", "carpet-cleaning-shampooing"];
 
 export const metadata = pageMeta({
-  title: "Residential & Commercial Cleaning in Mississauga",
+  title: "Cleaning Services in Mississauga | Property Ready Seal",
   description:
-    "Property Ready Seal Co. provides professional residential and commercial cleaning across Mississauga, Brampton, Oakville, Etobicoke and the GTA. Request a free, tailored quote.",
+    "Residential, move-in/move-out, Airbnb, deep, office and carpet cleaning in Mississauga, Brampton, Oakville and Etobicoke. Licensed and insured. Free quote.",
   path: "/",
+  absolute: true,
 });
 
 export default async function HomePage() {
@@ -40,12 +41,12 @@ export default async function HomePage() {
 
         <div className="shell relative grid flex-1 items-center gap-14 pt-40 pb-12 lg:grid-cols-12 lg:pt-36">
           <div className="lg:col-span-7">
-            <p className="eyebrow text-gold load-fade">Residential &amp; Commercial Cleaning · Mississauga</p>
-            <h1 id="hero-title" className="mt-8 text-display-xl leading-[0.94] [text-shadow:0_2px_40px_rgb(9_22_49/0.5)]">
+            <h1 id="hero-title" className="eyebrow text-gold load-fade">Residential &amp; Commercial Cleaning in Mississauga</h1>
+            <p className="mt-8 font-display text-display-xl font-medium leading-[0.94] tracking-[-0.012em] [text-shadow:0_2px_40px_rgb(9_22_49/0.5)]">
               <span className="block overflow-hidden pb-1"><span className="block load-rise">Beyond Clean.</span></span>
               <span className="block overflow-hidden pb-1 text-ivory/90"><span className="block load-rise [animation-delay:120ms]">A Standard of</span></span>
               <span className="block overflow-hidden pb-3"><em className="block text-gold load-rise [animation-delay:240ms]">Excellence.</em></span>
-            </h1>
+            </p>
             <p className="mt-8 max-w-lg text-lead leading-relaxed text-ivory/85 load-rise [animation-delay:380ms]">
               Professional residential and commercial cleaning across Mississauga, Brampton, Oakville, Etobicoke and the Greater Toronto Area.
             </p>
@@ -140,7 +141,7 @@ export default async function HomePage() {
       <section className="relative bg-ivory pb-20 md:pb-40" aria-labelledby="services-title">
         <div className="shell">
           <div className="grid gap-8 border-t border-line pt-16 md:pt-24 lg:grid-cols-12 lg:items-end">
-            <SectionHeading index={next()} label="Services" title={<span id="services-title">Cleaning, Considered From Every Angle.</span>} className="lg:col-span-7" />
+            <SectionHeading index={next()} label="Services" title={<span id="services-title">Our Cleaning Services in Mississauga</span>} className="lg:col-span-7" />
             <p className="reveal max-w-md leading-relaxed text-stone lg:col-span-4 lg:col-start-9">
               Six dedicated services, each planned around the way the space is used, from a family home to a busy office floor.
             </p>

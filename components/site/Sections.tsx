@@ -67,13 +67,16 @@ async function resolveImage(src: ImageSource) {
  */
 export async function PageHero({
   eyebrow,
+  heading,
   title,
   intro,
   crumbs,
   children,
   ...src
 }: {
-  eyebrow: string;
+  eyebrow?: string;
+  /** SEO H1 (keyword text), shown in the small gold label spot. When set, `title` becomes a styled <p> subtitle. */
+  heading?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   crumbs: Crumb[];
@@ -100,8 +103,17 @@ export async function PageHero({
               ))}
             </ol>
           </nav>
-          <p className="eyebrow mt-10 text-gold load-rise">{eyebrow}</p>
-          <h1 className="mt-6 text-display-lg [text-shadow:0_2px_30px_rgb(9_22_49/0.45)] load-rise [animation-delay:120ms]">{title}</h1>
+          {heading ? (
+            <>
+              <h1 className="eyebrow mt-10 text-gold load-rise">{heading}</h1>
+              <p className="mt-6 font-display text-display-lg font-medium leading-[1.02] tracking-[-0.012em] text-balance [text-shadow:0_2px_30px_rgb(9_22_49/0.45)] load-rise [animation-delay:120ms]">{title}</p>
+            </>
+          ) : (
+            <>
+              {eyebrow && <p className="eyebrow mt-10 text-gold load-rise">{eyebrow}</p>}
+              <h1 className="mt-6 text-display-lg [text-shadow:0_2px_30px_rgb(9_22_49/0.45)] load-rise [animation-delay:120ms]">{title}</h1>
+            </>
+          )}
           {intro && <div className="mt-8 max-w-2xl text-lead leading-relaxed text-ivory/85 load-rise [animation-delay:240ms]">{intro}</div>}
           {children && <div className="mt-10 load-rise [animation-delay:360ms]">{children}</div>}
         </div>

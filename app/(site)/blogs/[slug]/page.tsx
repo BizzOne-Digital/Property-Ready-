@@ -15,7 +15,7 @@ export const generateStaticParams = () => articles.map((a) => ({ slug: a.slug })
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const a = getArticle((await params).slug);
-  return a ? { ...pageMeta({ title: a.title, description: a.excerpt, path: `/blogs/${a.slug}` }), openGraph: { type: "article", title: a.title, description: a.excerpt, images: [{ url: a.image }] } } : {};
+  return a ? { ...pageMeta({ title: a.seoTitle, description: a.excerpt, path: `/blogs/${a.slug}`, absolute: true }), openGraph: { type: "article", title: a.title, description: a.excerpt, images: [{ url: a.image }] } } : {};
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {

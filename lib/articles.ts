@@ -5,6 +5,8 @@ import { photos } from "./site";
 export type Article = {
   slug: string;
   title: string;
+  /** Browser/search title (max 60 chars); the on-page H1 uses `title`. */
+  seoTitle: string;
   excerpt: string;
   date: string;
   readMinutes: number;
@@ -19,6 +21,7 @@ export const articles: Article[] = [
   {
     slug: "move-out-cleaning-checklist-mississauga",
     title: "The Move-Out Cleaning Checklist: Preparing a Property for Its Next Occupants",
+    seoTitle: "Move-Out Cleaning Checklist (Mississauga Guide)",
     excerpt: "Whether you are a tenant handing back keys or a homeowner preparing for closing day, these are the areas that deserve attention before you leave.",
     date: "2026-11-04",
     readMinutes: 5,
@@ -37,6 +40,7 @@ export const articles: Article[] = [
   {
     slug: "airbnb-turnover-cleaning-guide",
     title: "Airbnb Turnovers: What Guests Notice in the First Five Minutes",
+    seoTitle: "Airbnb Turnover Cleaning: What Guests Notice First",
     excerpt: "Short-term rental guests form an impression almost immediately. A consistent turnover routine protects that first impression, stay after stay.",
     date: "2026-11-04",
     readMinutes: 4,
@@ -54,6 +58,7 @@ export const articles: Article[] = [
   {
     slug: "regular-cleaning-vs-deep-cleaning",
     title: "Regular Cleaning or Deep Cleaning? How to Choose What Your Home Needs",
+    seoTitle: "Regular Cleaning vs Deep Cleaning: Which Do You Need?",
     excerpt: "Both keep a home feeling fresh, but they are designed for different jobs. Here is how to tell which one your space needs right now.",
     date: "2026-11-04",
     readMinutes: 4,

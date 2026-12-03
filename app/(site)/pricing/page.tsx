@@ -8,7 +8,8 @@ import { services, SHOW_STARTING_PRICES, startingPrices } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Pricing & Custom Cleaning Quotes",
+  title: "Cleaning Prices & Free Quotes | Property Ready Seal",
+  absolute: true,
   description: "Every Property Ready Seal Co. quote is tailored to your property's size, condition, the type of cleaning and your requirements. Request a free quote.",
   path: "/pricing",
 });
@@ -31,7 +32,7 @@ export default async function PricingPage() {
       <JsonLd data={breadcrumbLd([{ name: "Pricing", path: "/pricing" }])} />
       <PageHero
         crumbs={[{ href: "/pricing", label: "Pricing" }]}
-        eyebrow="Pricing"
+        heading="Cleaning Prices and Custom Quotes"
         title={<>Pricing shaped around <em className="text-gold">your property.</em></>}
         intro="No two spaces are the same, so we don't use one-size-fits-all packages. Every quote is prepared for your property and the clean you need. It's free and there's no obligation."
         slot="pricing.hero"

@@ -161,7 +161,7 @@ export function FaqSection({ items, index = "09" }: { items: PublicFaq[]; index?
       <div className="shell relative grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <SectionHeading index={index} label="Questions" title={<span id="faq-title">Answers, Before You Ask.</span>} />
+            <SectionHeading index={index} label="Questions" title={<span id="faq-title">Cleaning FAQs</span>} />
             <p className="reveal mt-8 max-w-sm leading-relaxed text-stone">Can&apos;t find what you&apos;re looking for? Our team is happy to help.</p>
             <a href={business.phoneHref} className="reveal mt-6 inline-flex items-center gap-3 font-display text-2xl text-navy">
               <Phone className="h-4 w-4 text-gold-ink" aria-hidden="true" /> {business.phoneDisplay}

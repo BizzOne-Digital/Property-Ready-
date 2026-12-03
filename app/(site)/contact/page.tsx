@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ href: "/contact", label: "Contact" }]}
         slot="contact.hero"
-        eyebrow="Contact"
+        heading="Contact Property Ready Seal Co."
         title={<>Let&apos;s talk about <em className="text-gold">your space.</em></>}
         intro="Call, message or email our team, or send the details of your property through the quote form below. We'll respond with a quote tailored to your needs."
       >

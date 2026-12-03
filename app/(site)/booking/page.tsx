@@ -7,9 +7,10 @@ import { business } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Book a Cleaning",
-  description: "Book your cleaning with Property Ready Seal Co. online, or contact us by phone, WhatsApp or email. Serving Mississauga, Brampton, Oakville, Etobicoke and the GTA.",
+  title: "Book a Cleaning in Mississauga | Property Ready Seal",
+  description: "Book your cleaning online or contact us by phone, WhatsApp or email. Serving Mississauga, Brampton, Oakville, Etobicoke and the wider Greater Toronto Area.",
   path: "/booking",
+  absolute: true,
 });
 
 export default function BookingPage() {
@@ -19,7 +20,7 @@ export default function BookingPage() {
       <PageHero
         crumbs={[{ href: "/booking", label: "Book a Cleaning" }]}
         slot="booking.hero"
-        eyebrow="Booking"
+        heading="Book a Cleaning in Mississauga"
         title={<>Reserve your <em className="text-gold">cleaning.</em></>}
         intro="Complete our booking form below and our team will confirm the details with you. Prefer to talk it through first? Call or message us any time."
       />

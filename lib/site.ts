@@ -21,7 +21,9 @@ export const business = {
   areas: ["Mississauga", "Brampton", "Oakville", "Etobicoke"],
 } as const;
 
-export const siteUrl = (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
+// Public site address, set once in APP_URL and used everywhere: canonical tags, sitemap, robots.txt,
+// schema, Open Graph and origin checks. Falls back to the live domain (never localhost) if unset.
+export const siteUrl = (process.env.APP_URL || "https://www.propertyreadyseal.ca").replace(/\/$/, "");
 
 export const nav = [
   { href: "/", label: "Home" },

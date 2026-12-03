@@ -10,9 +10,10 @@ import { services, siteImageSlots } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "About Us",
-  description: "Property Ready Seal Co. is a professional cleaning company based in Mississauga, Ontario, serving homeowners, tenants, property managers and businesses across the GTA.",
+  title: "About Us | Property Ready Seal Co. Mississauga",
+  description: "Property Ready Seal Co. is a licensed and insured cleaning company in Mississauga serving homeowners, renters, landlords and businesses across the GTA.",
   path: "/about",
+  absolute: true,
 });
 
 const principles = [
@@ -28,7 +29,7 @@ export default async function AboutPage() {
       <JsonLd data={breadcrumbLd([{ name: "About Us", path: "/about" }])} />
       <PageHero
         crumbs={[{ href: "/about", label: "About Us" }]}
-        eyebrow="About Property Ready Seal Co."
+        heading="About Property Ready Seal Co., Mississauga"
         title={<>Redefining Clean. <em className="text-gold">Delivering Excellence.</em></>}
         intro="A Mississauga cleaning company helping homeowners, tenants, property managers and businesses keep their spaces clean, fresh and welcoming."
         slot="about.hero"

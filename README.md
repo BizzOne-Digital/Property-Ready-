@@ -40,7 +40,7 @@ Collections: `admins`, `adminsessions`, `storeduploads`, `uploadcleanups`, `quot
 | Variable | Required | Purpose |
 |---|---|---|
 | `MONGODB_URI` | Yes | Atlas connection string (server-only) |
-| `APP_URL` | Yes (prod) | Public URL, no trailing slash. Used for canonical URLs, sitemap, Open Graph and origin checks |
+| `APP_URL` | Yes (prod) | Public URL, no trailing slash. Production: `https://www.propertyreadyseal.ca`. Used for canonical URLs, sitemap, robots.txt, schema, Open Graph and origin checks |
 | `UPLOAD_MAX_BYTES` | No | Upload limit in bytes. Capped at 4 MB on Vercel, 8 MB elsewhere |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Seed only | First admin account. Remove the password from the environment after seeding |
 | `NEXT_PUBLIC_SOCIAL_URL` | No | Verified social profile URL. The footer link is hidden until it is set |

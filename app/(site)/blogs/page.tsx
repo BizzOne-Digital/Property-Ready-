@@ -10,7 +10,8 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Journal: Cleaning Guides & Advice",
+  title: "Cleaning Tips & Guides | Property Ready Seal Co.",
+  absolute: true,
   description: "Practical cleaning guides from Property Ready Seal Co.: move-out checklists, Airbnb turnover routines and choosing between regular and deep cleaning.",
   path: "/blogs",
 });
@@ -24,7 +25,7 @@ export default async function BlogsPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Journal", path: "/blogs" }])} />
-      <PageHero crumbs={[{ href: "/blogs", label: "Journal" }]} slot="blogs.hero" eyebrow="The Journal" title={<>Notes on keeping spaces <em className="text-gold">beautifully kept.</em></>} intro="Practical guidance for homeowners, tenants, hosts and property managers." />
+      <PageHero crumbs={[{ href: "/blogs", label: "Journal" }]} slot="blogs.hero" heading="Cleaning Tips and Guides" title={<>Notes on keeping spaces <em className="text-gold">beautifully kept.</em></>} intro="Practical guidance for homeowners, tenants, hosts and property managers." />
       <section className="py-24 md:py-32">
         <div className="shell">
           <article className="group grid gap-10 lg:grid-cols-12 lg:items-center">

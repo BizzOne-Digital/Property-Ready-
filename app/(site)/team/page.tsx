@@ -26,7 +26,7 @@ export default async function TeamPage() {
       <JsonLd data={breadcrumbLd([{ name: "Our Team", path: "/team" }])} />
       <PageHero
         crumbs={[{ href: "/team", label: "Our Team" }]}
-        eyebrow="Our Team"
+        heading="Our Cleaning Team"
         title={<>The people behind <em className="text-gold">the finish.</em></>}
         intro="Our cleaning professionals share one goal: dependable, high-quality cleaning with attention to detail and customer satisfaction."
         slot="team.hero"

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { business, siteUrl, type ServiceContent } from "./site";
 
-export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image?: string }): Metadata {
+/** `absolute: true` uses the title exactly as given, skipping the layout's " | Property Ready Seal Co." suffix. */
+export function pageMeta({ title, description, path, image, absolute = false }: { title: string; description: string; path: string; image?: string; absolute?: boolean }): Metadata {
   return {
-    title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title, description, url: path, siteName: business.name, locale: "en_CA", type: "website", ...(image ? { images: [{ url: image }] } : {}) },

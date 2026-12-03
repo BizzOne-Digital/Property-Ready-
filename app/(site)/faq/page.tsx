@@ -5,9 +5,10 @@ import { breadcrumbLd, faqLd, pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Frequently Asked Questions",
-  description: "Answers about cleaning quotes, service areas, move-in and move-out cleaning, Airbnb turnovers, commercial and deep cleaning, and how to book with Property Ready Seal Co.",
+  title: "Cleaning FAQ | Property Ready Seal Co.",
+  description: "Answers about cleaning quotes, service areas, move-out and Airbnb cleaning, deep and office cleaning, and how to book with Property Ready Seal Co.",
   path: "/faq",
+  absolute: true,
 });
 
 export default async function FaqPage() {
@@ -16,7 +17,7 @@ export default async function FaqPage() {
     <>
       <JsonLd data={faqLd(faqs)} />
       <JsonLd data={breadcrumbLd([{ name: "FAQ", path: "/faq" }])} />
-      <PageHero crumbs={[{ href: "/faq", label: "FAQ" }]} slot="faq.hero" eyebrow="Questions & Answers" title={<>Everything you need <em className="text-gold">to know.</em></>} intro="Straightforward answers about our services, service areas and how to request a quote." />
+      <PageHero crumbs={[{ href: "/faq", label: "FAQ" }]} slot="faq.hero" heading="Cleaning Service FAQs" title={<>Everything you need <em className="text-gold">to know.</em></>} intro="Straightforward answers about our services, service areas and how to request a quote." />
       <section className="relative isolate overflow-hidden py-24 md:py-32">
         <AmbientIvory />
         <div className="shell relative grid gap-16 lg:grid-cols-12">

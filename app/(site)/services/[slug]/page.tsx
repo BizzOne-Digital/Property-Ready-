@@ -12,11 +12,42 @@ export const revalidate = 300;
 export const dynamicParams = false;
 export const generateStaticParams = () => services.map((s) => ({ slug: s.slug }));
 
+// Search titles (max 60 chars) and descriptions (140-160 chars) per service.
+const seo: Record<string, { title: string; description: string }> = {
+  "residential-cleaning": {
+    title: "House Cleaning Mississauga | Property Ready Seal",
+    description: "Regular home cleaning in Mississauga: kitchens, bathrooms, dusting, floors and more, on a schedule that suits you. Serving Brampton, Oakville and Etobicoke.",
+  },
+  "move-in-move-out-cleaning": {
+    title: "Move Out Cleaning Mississauga | Property Ready Seal",
+    description: "Move-in and move-out cleaning for homes, condos and apartments in Mississauga and the GTA. Get your deposit back or welcome new tenants. Free quote.",
+  },
+  "airbnb-short-term-rental-cleaning": {
+    title: "Airbnb Cleaning Mississauga | Property Ready Seal",
+    description: "Reliable Airbnb and short-term rental turnover cleaning in Mississauga and the GTA. Fresh linens, spotless bathrooms and guest-ready rooms. Request a quote.",
+  },
+  "deep-cleaning": {
+    title: "Deep Cleaning Mississauga | Property Ready Seal",
+    description: "Deep cleaning for built-up grime in kitchens, bathrooms, baseboards and appliances in Mississauga, Brampton, Oakville and Etobicoke. Get a free quote today.",
+  },
+  "commercial-office-cleaning": {
+    title: "Office Cleaning Mississauga | Property Ready Seal",
+    description: "Commercial and office cleaning in Mississauga and the GTA. Dependable crews, flexible schedules and $2 million liability insurance. Request a free quote.",
+  },
+  "carpet-cleaning-shampooing": {
+    title: "Carpet Cleaning Mississauga | Property Ready Seal",
+    description: "Professional carpet shampooing in Mississauga and the GTA to lift dirt, stains and built-up debris. Fresher, cleaner carpets. Request a free quote today.",
+  },
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.title} in Mississauga`, description: `${s.summary} Serving Mississauga, Brampton, Oakville, Etobicoke and the GTA.`.slice(0, 300), path: `/services/${s.slug}` });
+  const m = seo[s.slug];
+  return m
+    ? pageMeta({ ...m, path: `/services/${s.slug}`, absolute: true })
+    : pageMeta({ title: `${s.title} in Mississauga`, description: `${s.summary} Serving Mississauga, Brampton, Oakville, Etobicoke and the GTA.`.slice(0, 300), path: `/services/${s.slug}` });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,7 +62,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={serviceLd(s)} />
       <JsonLd data={breadcrumbLd([{ name: "Services", path: "/services" }, { name: s.title, path: `/services/${s.slug}` }])} />
-      <PageHero crumbs={[{ href: "/services", label: "Services" }, { href: `/services/${s.slug}`, label: s.title }]} eyebrow={s.category} title={s.title} intro={lead} image={s.image} imageAlt={s.imageAlt}>
+      <PageHero crumbs={[{ href: "/services", label: "Services" }, { href: `/services/${s.slug}`, label: s.title }]} eyebrow={s.category} title={`${s.title} in Mississauga`} intro={lead} image={s.image} imageAlt={s.imageAlt}>
         <Link href="#quote" className="btn btn-gold">Request a Free Quote <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </PageHero>
 

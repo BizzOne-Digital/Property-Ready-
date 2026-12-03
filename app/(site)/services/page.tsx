@@ -8,9 +8,10 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const revalidate = 300;
 export const metadata = pageMeta({
-  title: "Cleaning Services in Mississauga & the GTA",
-  description: "Move-in and move-out cleaning, Airbnb turnovers, residential, deep, commercial and office, and carpet cleaning across Mississauga, Brampton, Oakville and Etobicoke.",
+  title: "Cleaning Services Mississauga & GTA | Property Ready Seal",
+  description: "Move-in/move-out, Airbnb turnover, residential, deep, office and carpet cleaning across Mississauga, Brampton, Oakville and Etobicoke. Request a quote.",
   path: "/services",
+  absolute: true,
 });
 
 // Alternating editorial compositions so six services never read as a card grid.
@@ -26,7 +27,7 @@ export default async function ServicesPage() {
       <JsonLd data={breadcrumbLd([{ name: "Services", path: "/services" }])} />
       <PageHero
         crumbs={[{ href: "/services", label: "Services" }]}
-        eyebrow="Our Services"
+        heading="Cleaning Services in Mississauga & the GTA"
         title={<>Cleaning, considered from <em className="text-gold">every angle.</em></>}
         intro="From preparing a property for new occupants to maintaining a busy office, every service is planned around how the space is used."
         slot="services.hero"

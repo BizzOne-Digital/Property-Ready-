@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { HttpError } from "./http";
+import { siteUrl } from "./site";
 import { RateLimit } from "@/models/RateLimit";
 
 /**
@@ -11,7 +12,7 @@ export function assertSameOrigin(req: Request) {
   const allowed = new Set<string>();
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
   if (host) allowed.add(host.toLowerCase());
-  if (process.env.APP_URL) allowed.add(new URL(process.env.APP_URL).host.toLowerCase());
+  allowed.add(new URL(siteUrl).host.toLowerCase());
   const source = req.headers.get("origin") ?? req.headers.get("referer");
   let originHost = "";
   try {
