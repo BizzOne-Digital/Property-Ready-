@@ -8,7 +8,7 @@ const text = (max: number, label: string) =>
 
 export const UPLOAD_URL_RE = /^\/api\/uploads\/(products|gallery|pages|misc)\/\d{13}-[a-f0-9]{16}\.(jpg|png|webp|gif)$/;
 /** Photos bundled with the site in public/images (e.g. the business's original set). */
-export const STATIC_IMAGE_RE = /^\/images\/[\w-]{1,60}\.(jpe?g|png|webp)$/;
+export const STATIC_IMAGE_RE = /^\/(images|before-after)\/[\w-]{1,60}\.(jpe?g|png|webp)$/;
 export const imageUrl = z.union([
   z.literal(""),
   z.string().regex(UPLOAD_URL_RE, "Image must be uploaded through the dashboard."),

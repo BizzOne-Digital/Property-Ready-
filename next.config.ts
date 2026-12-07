@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["mongoose", "@node-rs/argon2"],
   images: {
     formats: ["image/avif", "image/webp"],
-    localPatterns: [{ pathname: "/api/uploads/**" }, { pathname: "/images/**" }, { pathname: "/placeholder/**" }],
+    localPatterns: [{ pathname: "/api/uploads/**" }, { pathname: "/images/**" }, { pathname: "/placeholder/**" }, { pathname: "/before-after/**" }],
   },
   async headers() {
     return [

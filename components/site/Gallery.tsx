@@ -7,7 +7,7 @@ import { CmsImage } from "./CmsImage";
 export type GalleryEntry = { id: string; caption: string; category: string; beforeImage: string; afterImage: string; videoUrl: string };
 
 /** Before/after comparison built on a native range input, so keyboard, touch and screen readers work for free. */
-export function Compare({ before, after, label, sizes = "(min-width:1024px) 60vw, 100vw", priority = false }: { before: string; after: string; label: string; sizes?: string; priority?: boolean }) {
+export function Compare({ before, after, label, sizes = "(min-width:1024px) 576px, 100vw", priority = false }: { before: string; after: string; label: string; sizes?: string; priority?: boolean }) {
   const [pos, setPos] = useState(50);
   return (
     <div className="relative h-full w-full select-none overflow-hidden" style={{ ["--pos" as string]: `${pos}%` }}>
@@ -82,14 +82,15 @@ export function GalleryViewer({ items }: { items: GalleryEntry[] }) {
 
   return (
     <div>
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="relative aspect-[4/3] overflow-hidden bg-navy-soft lg:col-span-8">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+        {/* Portrait frame: before/after photos are usually taken upright on a phone. */}
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-xl overflow-hidden rounded-2xl bg-navy-soft lg:col-span-6">
           {media(false)}
           <button type="button" onClick={() => dialog.current?.showModal()} className="absolute right-4 bottom-4 z-10 grid h-11 w-11 place-items-center bg-ivory text-navy transition-colors hover:bg-gold" aria-label="View full screen">
             <Expand className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-5 lg:col-start-8">
           <p className="text-[0.7rem] font-semibold tracking-[0.24em] uppercase text-gold">{item.category}</p>
           <p className="mt-4 font-display text-3xl leading-tight text-ivory" aria-live="polite">{item.caption}</p>
           <div className="mt-10 flex items-center gap-4">
@@ -116,7 +117,7 @@ export function GalleryViewer({ items }: { items: GalleryEntry[] }) {
       </div>
 
       <dialog ref={dialog} className="lightbox" aria-label={`${item.caption}, full screen`} {...{ closedby: "any" }}>
-        <div className="relative aspect-[4/3] max-h-[84vh] w-full">{media(true)}</div>
+        <div className="relative mx-auto aspect-[4/5] h-[78vh] max-w-full">{media(true)}</div>
         <div className="mt-4 flex items-center justify-between gap-4">
           <p className="font-display text-2xl">{item.caption}</p>
           <div className="flex gap-2">

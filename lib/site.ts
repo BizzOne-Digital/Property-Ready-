@@ -71,12 +71,17 @@ export const photos = {
   powderRoom: img("19"), // bright powder-room sink and mirror
 } as const;
 
-/** Genuine before-and-after collages supplied by the business, shown until gallery entries are added in the admin. */
-export const workCollages = [
-  { src: img("2"), caption: "Kitchen: counters, stove and sink, before and after" },
-  { src: img("27"), caption: "Tiled floor, before and after" },
-  { src: img("1"), caption: "Refrigerator interior, before and after" },
-  { src: img("28"), caption: "Staircase and floors, before and after" },
+/**
+ * Genuine before/after pairs from the business (public/before-after), shown in the drag-to-compare
+ * slider until gallery entries are published in the admin.
+ * Note: files 2 and 3 were saved the other way round (b = clean, a = dirty), so they are swapped here.
+ */
+const ba = (f: string) => `/before-after/${f}.jpeg`;
+export const beforeAfterPairs = [
+  { id: "ba-1", caption: "Corner soaking tub: stains, residue and hair removed", serviceSlug: "deep-cleaning", beforeImage: ba("b1"), afterImage: ba("a1"), videoUrl: "" },
+  { id: "ba-2", caption: "Bathroom vanity, sink and toilet restored", serviceSlug: "residential-cleaning", beforeImage: ba("a2"), afterImage: ba("b2"), videoUrl: "" },
+  { id: "ba-3", caption: "Refrigerator shelves and drawers cleaned inside", serviceSlug: "move-in-move-out-cleaning", beforeImage: ba("a3"), afterImage: ba("b3"), videoUrl: "" },
+  { id: "ba-4", caption: "Kitchen cleared, counters and floors cleaned", serviceSlug: "move-in-move-out-cleaning", beforeImage: ba("b4"), afterImage: ba("a4"), videoUrl: "" },
 ];
 
 export const cleaningTypes = [

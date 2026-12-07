@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, Phone, Plus } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -7,7 +6,7 @@ import { GalleryViewer, type GalleryEntry } from "./Gallery";
 import { QuoteForm } from "./QuoteForm";
 import { Stars, TestimonialCard, TestimonialStack } from "./TestimonialStack";
 import type { PublicFaq, PublicGalleryItem, PublicTestimonial } from "@/lib/content";
-import { business, services, workCollages } from "@/lib/site";
+import { beforeAfterPairs, business, services } from "@/lib/site";
 
 export function JsonLd({ data }: { data: object }) {
   // JSON.stringify output with "<" escaped cannot break out of the script element.
@@ -181,8 +180,14 @@ export function FaqSection({ items, index = "09" }: { items: PublicFaq[]; index?
 
 const serviceLabel = (slug: string) => services.find((s) => s.slug === slug)?.title ?? "Cleaning";
 
+// The old seed script published these single-photo collages as gallery entries; the real pairs replace them.
+// ponytail: matched by path; drop this set once those entries are deleted from the live admin gallery.
+const legacyCollages = new Set(["/images/2.jpeg", "/images/27.jpeg", "/images/1.jpeg", "/images/28.jpeg"]);
+
 export function GallerySection({ items, index = "04" }: { items: PublicGalleryItem[]; index?: string }) {
-  const entries: GalleryEntry[] = items.map((g) => ({ ...g, category: serviceLabel(g.serviceSlug) }));
+  // Admin gallery entries win; until any are published, show the business's own before/after pairs.
+  const own = items.filter((g) => g.beforeImage || g.videoUrl || !legacyCollages.has(g.afterImage));
+  const entries: GalleryEntry[] = (own.length ? own : beforeAfterPairs).map((g) => ({ ...g, category: serviceLabel(g.serviceSlug) }));
   return (
     <section id="our-work" className="grain relative isolate overflow-hidden bg-navy py-28 text-ivory md:py-36" aria-labelledby="work-title">
       <AmbientNavy />
@@ -194,30 +199,11 @@ export function GallerySection({ items, index = "04" }: { items: PublicGalleryIt
           </p>}
         </div>
         <div className="mt-16">
-          {entries.length ? (
-            <GalleryViewer items={entries} />
-          ) : (
-            <>
-              {/* Genuine before/after collages from the business until slider entries are added in the admin. */}
-              <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:grid-rows-2">
-                {workCollages.map((w, i) => {
-                  const layout = ["col-span-2 aspect-square lg:row-span-2", "row-span-2 lg:aspect-auto", "aspect-square", "aspect-square"][i];
-                  return (
-                    <li key={w.src} className={`reveal group relative overflow-hidden bg-navy-soft ${layout}`}>
-                      <figure className="h-full">
-                        <Image src={w.src} alt={w.caption} fill sizes={i === 0 ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw"} className="object-cover transition-transform duration-[1400ms] group-hover:scale-[1.03]" />
-                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/90 to-transparent p-4 pt-12 text-sm text-ivory md:p-5">{w.caption}</figcaption>
-                      </figure>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-10 flex flex-col gap-6 border-t border-line-light pt-10 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xl leading-relaxed text-ivory/70">Real results from our own cleanings across Mississauga and the GTA. New transformations are added regularly.</p>
-                <Link href="/contact#quote" className="btn btn-gold shrink-0">Request a Free Quote</Link>
-              </div>
-            </>
-          )}
+          <GalleryViewer items={entries} />
+          <div className="mt-12 flex flex-col gap-6 border-t border-line-light pt-10 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl leading-relaxed text-ivory/70">Real results from our own cleanings across Mississauga and the GTA. New transformations are added regularly.</p>
+            <Link href="/contact#quote" className="btn btn-gold shrink-0">Request a Free Quote</Link>
+          </div>
         </div>
       </div>
     </section>

@@ -3,12 +3,12 @@
  * - Creates the first admin only if no admin with SEED_ADMIN_EMAIL exists (never overwrites passwords).
  * - Upserts service overlay records without touching admin edits.
  * - Inserts default FAQs only when the FAQ collection is empty.
- * - Adds the bundled before/after collages only when the gallery is empty.
+ * - Adds the bundled before/after photo pairs only when the gallery is empty.
  * - Never touches quote requests, existing gallery items or testimonials.
  */
 import mongoose from "mongoose";
 import { hash } from "@node-rs/argon2";
-import { defaultFaqs, services, workCollages } from "../lib/site";
+import { beforeAfterPairs, defaultFaqs, services } from "../lib/site";
 import { Admin } from "../models/Admin";
 import { AdminSession } from "../models/AdminSession";
 import { FAQ } from "../models/FAQ";
@@ -62,11 +62,10 @@ async function main() {
   }
   console.log(`Services: ${created} created, ${services.length - created} already present.`);
 
-  // The business's own before/after collages become editable gallery entries, once, on an empty gallery.
+  // The business's own before/after pairs become editable gallery entries, once, on an empty gallery.
   if ((await GalleryItem.estimatedDocumentCount()) === 0) {
-    const slugs = ["residential-cleaning", "deep-cleaning", "move-in-move-out-cleaning", "move-in-move-out-cleaning"];
-    await GalleryItem.insertMany(workCollages.map((w, i) => ({ caption: w.caption, serviceSlug: slugs[i], afterImage: w.src, published: true, order: i })));
-    console.log(`Gallery: added ${workCollages.length} before/after collages.`);
+    await GalleryItem.insertMany(beforeAfterPairs.map((p, i) => ({ caption: p.caption, serviceSlug: p.serviceSlug, beforeImage: p.beforeImage, afterImage: p.afterImage, published: true, order: i })));
+    console.log(`Gallery: added ${beforeAfterPairs.length} before/after pairs.`);
   } else {
     console.log("Gallery: already has entries; left unchanged.");
   }
